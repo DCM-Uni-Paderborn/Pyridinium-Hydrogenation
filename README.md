@@ -1,0 +1,42 @@
+# Solvent effects on pyridinium hydrogenation
+
+Data for *Coupling Eutectic Solvent Formation and Borane Catalysis: Hydrogenation of Pyridinium Chlorides in Ethylene Glycol*, by Rundong Zhou, Ashour A. Ahmed, Martin Brehm, Thomas D. Kühne and Jan Paradies. The calculations concern the first hydride transfer to C2, C4 or C6 of N-benzyl-3-fluoropyridinium (1b).
+
+| Result in the manuscript | Source data | Numerical result |
+| --- | --- | --- |
+| Transition-state structures and relative Gibbs energies at 90 °C | [Six ORCA calculations from Jan Paradies](orca/) | [Quasi-RRHO thermochemistry](results/transition-state-thermochemistry.csv) |
+| Kinetic preference for C4 and conditional yield of 4b | [Thermochemistry analysis](analysis/thermochemistry.py) and [Table 1](results/table-1.csv) | [Branching ratios and upper bounds](results/branching.csv) |
+| Influence of explicit chloroform on the hydride-transfer gradient | [Selected MD trajectories](dynamics/chloroform/) and [eight periodic DFT single points](forces/chloroform/) | [Solvent contributions at C2 and C4](results/solvent-gradient.csv) |
+| Experimental selectivity and substrate scope | [Yield table](results/table-1.csv), [reaction schemes and figures](figures/) | Entries 1 and 9 of Table 1 give measured 4b yields of 30% and 7% |
+| Site electrophilicity of 1b | [Figure 2 from the manuscript](figures/figure-2-electrophilicity-and-saddles.png) | [Values printed in the figure](results/figure-2-electrophilicity.csv) |
+
+## Transition states
+
+The six directories under `orca/` retain the original site and solvent labels. Each contains the original path endpoints (`start.xyz`, `end.xyz`), r²SCAN-3c/CPCM path and frequency input, optimized encounter complex, saddle and product, reaction path, and saddle Hessian. The PW6B95-D3(BJ)/def2-QZVP single point uses solvent-specific SMD parameters. Its input, converged property output and SMD output are included. The original `sp.inp` uses orbitals from the preceding ORCA calculation (`ts.gbw`); the archived electronic energies and Hessians suffice for reproducing the tables directly.
+
+The `qrrho-excerpt.txt` files retain the ORCA reference thermochemistry at 298.15 K. The analysis uses the same 100 cm⁻¹ quasi-RRHO entropy interpolation at 363.15 K and excludes the imaginary transfer mode. C4 defines the energy zero separately in each solvent. Assuming a common equilibrated reactant ensemble and equal transmission coefficients, the initial C4/(C2 + C6) ratios are 6.32 in chloroform and 11.65 in ethylene glycol. The corresponding bounds on 4b assume irreversible first transfer and formation of 4b exclusively after attack at C2 or C6.
+
+The Figure 2 image preserves the labels in the supplied manuscript. The C2/C6 energy assignments printed in its right panel are under review against the original calculation table. The numerical Gibbs-energy data above use the site identities verified from the ORCA structures.
+
+## Explicit solvent
+
+The six [starting boxes and input files](dynamics/) document independent saddle-point packings of the neutral ion pair with 41 chloroform or 59 ethylene glycol molecules. Each directory includes the solute, solvent and Packmol input with its seed. The cubic box edge is 18.5 Å. Canonical CP2K 2026.2 inputs define GFN2-xTB, the CSVR thermostat (363.15 K, time constant 50 fs), the 0.5 fs time step and the constraint ξ = d(B,H) − d(H,Cᵢ). Atoms 27 and 26 are B and H. Atoms 5, 1 and 3 are C2, C4 and C6, respectively (one-based XYZ indices). The sampled C2 and C4 trajectories use CP2K constrained dynamics with periodic energies and forces supplied by tblite 0.8.0 through an i-PI socket. The canonical inputs also specify the native CP2K/tblite calculation.
+
+For the force results reported in the manuscript, the C2 and C4 chloroform production directories contain the restart after 1 ps of equilibration, the continuation input, and positions and energies through steps 2001–2500. The frames at steps 2250 and 2500 correspond to 0.125 and 0.250 ps of production. Machine-identifying header comments were removed from the restart files. Each snapshot record retains the checksum of the original restart and the exact coordinates.
+
+Periodic GPW/PBE-D3(BJ) forces were calculated for the full solvated frame and for the same 60 ion-pair atoms in the same cell. The inputs use matching UZH TZV2P bases and GTH pseudopotentials, four grids, and 720/60 Ry cutoffs. The archived parameter hashes identify the CP2K 2026.2 UZH files and D3 parameter file. Each single point includes coordinates, input, atomic forces in atomic units and the converged output excerpt. The tabulated solvent contribution is the solvated gradient minus the ion-pair gradient along the inverse-mass-weighted coordinate normal. These are configuration-specific energy derivatives. A free-energy barrier requires sampling and integration over the reaction coordinate. [UZH protocol and parameter files](https://github.com/DCM-Uni-Paderborn/UZH-protocol)
+
+## Experimental material
+
+Table 1 is transcribed from the manuscript supplied by Jan Paradies on 7 December 2026. It preserves the reported ratios and rounding. An en dash denotes an entry without a reported yield. Superscript b marks 10 mol% catalyst 3d. The yields were determined by ¹H NMR spectroscopy with 1,2-dichloroethane as internal standard. The figures retain the authors’ original presentation of the screens, reaction pathways, substrate scope, NMR/DSC results and site electrophilicities. The NMR/DSC item is the plotted figure. Raw instrument records and the electronic files underlying the electrophilicity panel were unavailable for this deposit. Figure 1a labels the NMR series 1c, while the accompanying text identifies 1b; experimental sample identity is awaiting confirmation.
+
+## Reproduce the reported numbers
+
+With Python 3 and NumPy installed, run the following commands from the repository root.
+
+```sh
+python3 analysis/thermochemistry.py
+python3 analysis/solvent_gradients.py
+```
+
+The first script verifies the ORCA thermochemistry at 298.15 K and calculates the Gibbs energies, branching ratios and conditional yields. The second matches all four sampled geometries to the deposited trajectories and projects the solvated and ion-pair forces. The scripts write their tables to [results](results/).

@@ -1,0 +1,21 @@
+! RIJCOSX r2scan-3c Autoaux Zoom-NEB-TS Freq xyzfile CPCM(chloroform)
+#!MORead
+%pal
+	nprocs 192
+end
+%base "ts"
+#%moinp "sm_old.gbw"
+
+%neb
+	neb_end_xyzfile "end.xyz"
+#	Restart_ALLXYZFile "ts_MEP.allxyz"
+	PreOpt	true
+end
+
+%geom
+	maxiter 500
+end
+
+%maxcore 5600 #largemem
+
+*xyzfile 0 1 start.xyz

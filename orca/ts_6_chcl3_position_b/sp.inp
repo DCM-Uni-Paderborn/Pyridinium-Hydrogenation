@@ -1,0 +1,26 @@
+! MORead RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3
+!CPCM
+#! MORead RIJK RI-PWPB95 D3BJ def2-QZVPP def2/JK def2-TZVP/C TIGHTSCF Grid5 FINALGrid6 CPCM
+#! MORead PBEh-3c def2-mSVP def2/J D3BJ Grid6 NoFinalGrid TightOpt TightSCF Freq
+
+%PAL NPROCS 32 end
+
+%moinp "ts.gbw"
+
+%geom
+maxiter 500
+end
+
+%scf
+	maxiter 1000
+end
+
+%cpcm
+	smd true
+	SMDsolvent "chloroform"
+end
+
+%maxcore 16600
+
+* xyzfile 0 1 ts.xyz 
+

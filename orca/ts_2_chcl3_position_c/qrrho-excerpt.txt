@@ -1,0 +1,21 @@
+Source: slurm-3093436.out
+THERMOCHEMISTRY AT 298.15K
+Pressure            ...     1.00 atm
+Total Mass          ...   539.30 AMU
+Quasi RRHO          ...     True
+Cut-Off Frequency   ...     1.00 cm^-1
+Zero point energy                ...      0.43381007 Eh     272.22 kcal/mol
+Thermal vibrational correction   ...      0.03009444 Eh      18.88 kcal/mol
+Thermal rotational correction    ...      0.00141627 Eh       0.89 kcal/mol
+Thermal translational correction ...      0.00141627 Eh       0.89 kcal/mol
+Total thermal energy              ...  -1933.59136450 Eh
+Thermal Enthalpy correction       ...      0.00094421 Eh       0.59 kcal/mol
+Total Enthalpy                    ...  -1933.59042029 Eh
+Point Group:  C1, Symmetry Number:   1
+Chem.Eur.J. 2012 18 9955 using a reference frequency of 100.0 cm-1
+Vibrational entropy               ...      0.05380308 Eh     33.76 kcal/mol
+Rotational entropy                ...      0.01760125 Eh     11.04 kcal/mol
+Translational entropy             ...      0.02125781 Eh     13.34 kcal/mol
+Total enthalpy                    ...  -1933.59042029 Eh
+Total entropy correction          ...     -0.09266214 Eh    -58.15 kcal/mol
+G-E(el)                           ...      0.37501913 Eh    235.33 kcal/mol

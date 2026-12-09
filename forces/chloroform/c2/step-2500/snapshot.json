@@ -1,0 +1,11 @@
+{
+  "source": "dynamics/chloroform/c2/production",
+  "offset_steps": 500,
+  "production_ps": 0.25,
+  "md_step": 2500,
+  "energy_Eh": -780.0005951581,
+  "target_A": 0.06655625,
+  "packing_seed": 119000,
+  "equilibration_restart_sha256": "450b0236f1328abe3295b4977cc535560bf5e0ed315452a473bc51ae672987a2",
+  "geometry_sha256": "5344efa525249ddd86e5b9cde164e8201c5fb9d142104a19be83e9491efeff2c"
+}

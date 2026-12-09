@@ -1,0 +1,5 @@
+Matching solvation settings from ts.property.txt and ts_reactant.property.txt
+&Solvent [&Type "String"] "1,2-ETHANEDIOL"
+&Epsilon [&Type "Double"]       4.1292999999999999e+01
+&RSolv [&Type "Double"]       1.3000000000000000e+00
+&SurfaceType [&Type "String"] "GAUSSIAN VDW"
