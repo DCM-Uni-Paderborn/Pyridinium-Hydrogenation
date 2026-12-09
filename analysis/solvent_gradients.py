@@ -76,8 +76,11 @@ def projected_gradient(forces, indices, normal):
     return float(-np.sum(normal * forces[indices]) * KCAL_PER_ANGSTROM)
 
 
-def evaluate(site, step):
-    path = ROOT / "forces/chloroform" / f"c{site}" / f"step-{step}"
+def evaluate(site, step, window=None):
+    path = ROOT / "forces/chloroform" / f"c{site}"
+    if window is not None:
+        path /= window
+    path /= f"step-{step}"
     meta = json.loads((path / "snapshot.json").read_text())
     wet, dry = (path / x for x in ("solvated", "ion-pair"))
     geom = (wet / "geometry.xyz").read_bytes()
@@ -85,7 +88,24 @@ def evaluate(site, step):
         raise ValueError(f"Different solvated geometry at {path}")
     if geom.splitlines()[2:62] != (dry / "geometry.xyz").read_bytes().splitlines()[2:]:
         raise ValueError(f"Different ion-pair geometry at {path}")
-    source = ROOT / meta["source"]
+    source = ROOT / "dynamics/chloroform" / f"c{site}"
+    if window is not None:
+        source /= window
+    source /= "production"
+    if (
+        source != ROOT / meta["source"]
+        or meta["md_step"] != step
+        or meta["offset_steps"] != step - 2000
+        or meta["production_ps"] != (step - 2000) * 0.0005
+    ):
+        raise ValueError(f"Different production selection in {path}")
+    energies = np.loadtxt(source / "energies.dat", ndmin=2)
+    if (
+        not np.array_equal(energies[:, 0], np.arange(2001, 2001 + len(energies)))
+        or len(energies) < step - 2000
+        or abs(energies[step - 2001, 4] - meta["energy_Eh"]) > 2e-7
+    ):
+        raise ValueError(f"Energy record differs from {path}")
     with gzip.open(source / "positions.xyz.gz", "rb") as stream:
         for index in range(2001, step + 1):
             size = stream.readline()
@@ -130,3 +150,23 @@ if __name__ == "__main__":
         writer.writerows(
             evaluate(site, step) for site in (2, 4) for step in (2250, 2500)
         )
+    with (ROOT / "results/encounter-saddle-gradients.csv").open(
+        "w", newline=""
+    ) as stream:
+        writer = csv.writer(stream)
+        writer.writerow(
+            [
+                "solvent",
+                "site",
+                "window",
+                "MD_step",
+                "production_ps",
+                "solvated_kcal_mol_A",
+                "ion_pair_kcal_mol_A",
+                "solvent_contribution_kcal_mol_A",
+            ]
+        )
+        for site in (2, 4):
+            for window in ("encounter", "saddle"):
+                solvent, site_number, *values = evaluate(site, 2500, window)
+                writer.writerow([solvent, site_number, window, *values])
