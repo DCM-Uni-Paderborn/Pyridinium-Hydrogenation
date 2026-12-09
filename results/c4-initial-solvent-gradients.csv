@@ -1,0 +1,5 @@
+solvent,packing,solvated_kcal_mol_A,ion_pair_kcal_mol_A,solvent_contribution_kcal_mol_A
+chloroform,first-packing,-2.985919005990023,-4.409064535611397,1.4231455296213738
+chloroform,second-packing,-2.448567928179651,-4.409064535611397,1.9604966074317458
+ethylene-glycol,first-packing,-1.1208153857013505,-6.287620484495577,5.166805098794227
+ethylene-glycol,second-packing,-3.908455388443681,-6.287620484495577,2.3791650960518966

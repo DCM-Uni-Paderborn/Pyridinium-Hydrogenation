@@ -1,0 +1,6 @@
+ CP2K version 2026.2 (Development Version)
+ Source code revision d55edd4
+ QS| Method:                                                                 GPW
+  *** SCF run converged in     6 steps ***
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]          -2466.028276011244088
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-09 04:34:57.066

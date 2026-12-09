@@ -133,6 +133,35 @@ def evaluate(site, step, window=None):
     ]
 
 
+def initial_c4(solvent):
+    source = ROOT / "dynamics" / solvent / "c4"
+    base = ROOT / "forces" / solvent / "c4/initial"
+    dry = base / "ion-pair"
+    labels, ids, _, _, normal = packed_geometry(dry, 4)
+    if len(labels) != 60:
+        raise ValueError(f"Unexpected ion-pair size in {dry}")
+    isolated = projected_gradient(read_forces(dry, labels), ids, normal)
+    for packing, origin in (
+        ("first-packing", source / "saddle"),
+        ("second-packing", source),
+    ):
+        wet = base / packing
+        xyz = (wet / "geometry.xyz").read_bytes()
+        if (
+            xyz != (origin / "geometry.xyz").read_bytes()
+            or xyz.splitlines()[2:62]
+            != (dry / "geometry.xyz").read_bytes().splitlines()[2:]
+        ):
+            raise ValueError(f"Different initial coordinates in {wet}")
+        if (wet / "parameters.sha256").read_bytes() != (
+            dry / "parameters.sha256"
+        ).read_bytes():
+            raise ValueError(f"Different basis or potential parameters in {wet}")
+        labels, ids, _, _, normal = packed_geometry(wet, 4)
+        wet_slope = projected_gradient(read_forces(wet, labels), ids, normal)
+        yield solvent, packing, wet_slope, isolated, wet_slope - isolated
+
+
 if __name__ == "__main__":
     with (ROOT / "results/solvent-gradient.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
@@ -170,3 +199,18 @@ if __name__ == "__main__":
             for window in ("encounter", "saddle"):
                 solvent, site_number, *values = evaluate(site, 2500, window)
                 writer.writerow([solvent, site_number, window, *values])
+    with (ROOT / "results/c4-initial-solvent-gradients.csv").open(
+        "w", newline=""
+    ) as stream:
+        writer = csv.writer(stream)
+        writer.writerow(
+            [
+                "solvent",
+                "packing",
+                "solvated_kcal_mol_A",
+                "ion_pair_kcal_mol_A",
+                "solvent_contribution_kcal_mol_A",
+            ]
+        )
+        for solvent in ("chloroform", "ethylene-glycol"):
+            writer.writerows(initial_c4(solvent))

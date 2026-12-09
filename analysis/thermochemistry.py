@@ -217,6 +217,69 @@ def write_table(name, rows):
             )
 
 
+def figure_two_shifts(thermochemistry):
+    """Check the corrected 298 K worksheet against the Hessians and form solvent shifts."""
+    with (ROOT / "results/figure-2-energies-298K.csv").open() as stream:
+        records = list(csv.DictReader(stream))
+    barriers = {}
+    conversion = 627.50947  # Value used in the original worksheet.
+    for solvent, code in (("chloroform", "chcl3"), ("ethylene_glycol", "glycol")):
+        selected = [r for r in records if r["solvent"] == solvent]
+        species = {r["species"]: r for r in selected}
+        if len(selected) != 5 or set(species) != {
+            "triarylborohydride",
+            "3-fluoro-N-benzylpyridinium",
+            "TS_C2",
+            "TS_C4",
+            "TS_C6",
+        }:
+            raise ValueError(f"Incomplete Figure 2 species set for {solvent}")
+        gibbs = {}
+        for name, row in species.items():
+            gibbs[name] = float(row["electronic_energy_Eh"]) + float(
+                row["thermal_correction_Eh"]
+            )
+            if abs(gibbs[name] - float(row["G298_Eh"])) > 1e-10:
+                raise ValueError(f"Inconsistent Gibbs energy for {name} in {solvent}")
+        reference = gibbs["triarylborohydride"] + gibbs["3-fluoro-N-benzylpyridinium"]
+        for r in thermochemistry:
+            if r["solvent"] != code:
+                continue
+            site = r["site"]
+            saddle = gibbs[f"TS_C{site}"]
+            barrier = (saddle - reference) * conversion
+            if (
+                abs(
+                    barrier
+                    - float(
+                        species[f"TS_C{site}"]["delta_G_from_separate_ions_kcal_mol"]
+                    )
+                )
+                > 1e-5
+                or abs(
+                    (saddle - gibbs["TS_C4"]) * conversion - r["relative_G298_kcal_mol"]
+                )
+                > 3e-5
+            ):
+                raise ValueError(
+                    f"Worksheet or archived ORCA mismatch at C{site} in {solvent}"
+                )
+            barriers[solvent, site] = barrier
+    return [
+        {
+            "site": site,
+            "T_K": 298.15,
+            "chloroform_kcal_mol": barriers["chloroform", site],
+            "ethylene_glycol_kcal_mol": barriers["ethylene_glycol", site],
+            "ethylene_glycol_minus_chloroform_kcal_mol": barriers[
+                "ethylene_glycol", site
+            ]
+            - barriers["chloroform", site],
+        }
+        for site in (4, 2, 6)
+    ]
+
+
 if __name__ == "__main__":
     rows = analyze()
     write_table("transition-state-thermochemistry.csv", rows)
@@ -246,3 +309,4 @@ if __name__ == "__main__":
             }
         )
     write_table("branching.csv", branching)
+    write_table("figure-2-solvent-shifts.csv", figure_two_shifts(rows))
