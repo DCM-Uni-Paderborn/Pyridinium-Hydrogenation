@@ -76,8 +76,8 @@ def projected_gradient(forces, indices, normal):
     return float(-np.sum(normal * forces[indices]) * KCAL_PER_ANGSTROM)
 
 
-def evaluate(site, step, window=None):
-    path = ROOT / "forces/chloroform" / f"c{site}"
+def evaluate(site, step, window=None, solvent="chloroform"):
+    path = ROOT / "forces" / solvent / f"c{site}"
     if window is not None:
         path /= window
     path /= f"step-{step}"
@@ -88,7 +88,7 @@ def evaluate(site, step, window=None):
         raise ValueError(f"Different solvated geometry at {path}")
     if geom.splitlines()[2:62] != (dry / "geometry.xyz").read_bytes().splitlines()[2:]:
         raise ValueError(f"Different ion-pair geometry at {path}")
-    source = ROOT / "dynamics/chloroform" / f"c{site}"
+    source = ROOT / "dynamics" / solvent / f"c{site}"
     if window is not None:
         source /= window
     source /= "production"
@@ -124,7 +124,7 @@ def evaluate(site, step, window=None):
             raise ValueError("Wrong constrained coordinate")
         slopes.append(projected_gradient(read_forces(directory, elements), ids, normal))
     return [
-        "chloroform",
+        solvent,
         site,
         step,
         meta["production_ps"],
@@ -178,6 +178,9 @@ if __name__ == "__main__":
         )
         writer.writerows(
             evaluate(site, step) for site in (2, 4) for step in (2250, 2500)
+        )
+        writer.writerows(
+            evaluate(site, 2250, solvent="ethylene-glycol") for site in (2, 4)
         )
     with (ROOT / "results/encounter-saddle-gradients.csv").open(
         "w", newline=""

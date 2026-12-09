@@ -1,0 +1,11 @@
+{
+  "source": "dynamics/ethylene-glycol/c2/production",
+  "offset_steps": 250,
+  "md_step": 2250,
+  "production_ps": 0.125,
+  "energy_Eh": -1023.5598768279,
+  "target_A": 0.14340933,
+  "packing_seed": 119100,
+  "equilibration_restart_sha256": "5d7d4596db9057beb8a30ee31547f53b329ecc4ce5e528b783379d62aea5256d",
+  "geometry_sha256": "c8413687b908126dec2df599e6ad72350f6e4f39f249aec47e7ec98ec66f091c"
+}
