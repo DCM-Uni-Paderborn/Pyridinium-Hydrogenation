@@ -1,6 +1,6 @@
 # Solvent effects on pyridinium hydrogenation
 
-Data for *Coupling Eutectic Solvent Formation and Borane Catalysis: Hydrogenation of Pyridinium Chlorides in Ethylene Glycol*, by Rundong Zhou, Ashour A. Ahmed, Martin Brehm, Thomas D. Kühne and Jan Paradies. The calculations concern the first hydride transfer to C2, C4 or C6 of N-benzyl-3-fluoropyridinium (1b).
+Data for *Coupling Eutectic Solvent Formation and Borane Catalysis: Hydrogenation of Pyridinium Chlorides in Ethylene Glycol*, by Rundong Zhou, Ashour A. Ahmed, Thomas D. Kühne, Martin Brehm and Jan Paradies. The calculations concern the first hydride transfer to C2, C4 or C6 of N-benzyl-3-fluoropyridinium (1b).
 
 | Result in the manuscript | Source data | Numerical result |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ The six directories under `orca/` retain the original site and solvent labels. E
 
 The `qrrho-excerpt.txt` files retain the ORCA reference thermochemistry at 298.15 K. The analysis uses the same 100 cm⁻¹ quasi-RRHO entropy interpolation at 363.15 K and excludes the imaginary transfer mode. C4 defines the energy zero separately in each solvent. Assuming a common equilibrated reactant ensemble and equal transmission coefficients, the initial C4/(C2 + C6) ratios are 6.32 in chloroform and 11.65 in ethylene glycol. The corresponding bounds on 4b assume irreversible first transfer and formation of 4b exclusively after attack at C2 or C6.
 
-The Figure 2 image preserves the labels in the supplied manuscript. The C2/C6 energy assignments printed in its right panel are under review against the original calculation table. The numerical Gibbs-energy data above use the site identities verified from the ORCA structures.
+[Figure 2](figures/figure-2-electrophilicity-and-saddles.png) gives the activation Gibbs energies at 298.15 K relative to the separately solvated borohydride anion and pyridinium cation. The [energy table](results/figure-2-energies-298K.csv) transcribes the electronic energies, thermal corrections and separated-ion references from Jan Paradies’s original worksheet (Bn, rows 42–47 and 52–57). Subtracting the sum of the two ion Gibbs energies from each saddle Gibbs energy and multiplying by 627.50947 kcal mol⁻¹ per hartree reproduces all six values. In the order C4, C2, C6 these are 5.9, 7.3, 10.0 kcal mol⁻¹ in chloroform and 19.8, 21.6, 24.9 kcal mol⁻¹ in ethylene glycol. The branching analysis at 363.15 K uses differences between saddle Gibbs energies in the same solvent.
 
 ## Explicit solvent
 
