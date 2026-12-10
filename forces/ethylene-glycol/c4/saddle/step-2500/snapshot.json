@@ -1,0 +1,11 @@
+{
+  "source": "dynamics/ethylene-glycol/c4/saddle/production",
+  "offset_steps": 500,
+  "production_ps": 0.25,
+  "md_step": 2500,
+  "energy_Eh": -1023.6033018511,
+  "target_A": -0.04047169,
+  "packing_seed": 21100,
+  "equilibration_restart_sha256": "eff591ab2e04abd954dd24f7505139069859456cdb2efcc86154528cd507e8d0",
+  "geometry_sha256": "dec1fedb99e9cd3c5e7838d7ebb15d6cc067ae83f0cd7118e4ef1697fab0b949"
+}

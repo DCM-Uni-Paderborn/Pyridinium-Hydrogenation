@@ -177,10 +177,10 @@ if __name__ == "__main__":
             ]
         )
         writer.writerows(
-            evaluate(site, step) for site in (2, 4) for step in (2250, 2500)
-        )
-        writer.writerows(
-            evaluate(site, 2250, solvent="ethylene-glycol") for site in (2, 4)
+            evaluate(site, step, solvent=solvent)
+            for solvent in ("chloroform", "ethylene-glycol")
+            for site in (2, 4)
+            for step in (2250, 2500)
         )
     with (ROOT / "results/encounter-saddle-gradients.csv").open(
         "w", newline=""
@@ -198,10 +198,11 @@ if __name__ == "__main__":
                 "solvent_contribution_kcal_mol_A",
             ]
         )
-        for site in (2, 4):
-            for window in ("encounter", "saddle"):
-                solvent, site_number, *values = evaluate(site, 2500, window)
-                writer.writerow([solvent, site_number, window, *values])
+        for solvent in ("chloroform", "ethylene-glycol"):
+            for site in (2, 4):
+                for window in ("encounter", "saddle"):
+                    _, _, *values = evaluate(site, 2500, window, solvent)
+                    writer.writerow([solvent, site, window, *values])
     with (ROOT / "results/c4-initial-solvent-gradients.csv").open(
         "w", newline=""
     ) as stream:

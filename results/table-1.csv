@@ -1,5 +1,5 @@
 Entry,N-substituent (salt),Solvent,H2 pressure (bar),Piperidine yield (%),Tetrahydropyridine yield (%),Reported product ratio
-1,Bn (1b),CHCl3,80,26,30,0.87
+1,Bn (1b),CHCl3,80,26,30,0.9
 2,Bn (1b),EtOH,20,51,20,2.6
 3,Bn (1b),EtOH,40,66,25,2.6
 4,Bn (1b),EtOH/H2O (2:1),40,–,–,–
