@@ -201,8 +201,9 @@ if __name__ == "__main__":
         for solvent in ("chloroform", "ethylene-glycol"):
             for site in (2, 4):
                 for window in ("encounter", "saddle"):
-                    _, _, *values = evaluate(site, 2500, window, solvent)
-                    writer.writerow([solvent, site, window, *values])
+                    for step in (2500, 3500):
+                        _, _, *values = evaluate(site, step, window, solvent)
+                        writer.writerow([solvent, site, window, *values])
     with (ROOT / "results/c4-initial-solvent-gradients.csv").open(
         "w", newline=""
     ) as stream:
