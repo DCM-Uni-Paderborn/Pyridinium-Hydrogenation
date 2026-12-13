@@ -1,0 +1,15 @@
+! RIJCOSX r2SCAN-3c AutoAux TightSCF IRC XYZFile CPCM(chloroform)
+%pal nprocs 16 end
+%maxcore 2400
+%scf MaxIter 500 end
+%irc
+ InitHess read
+ Hess_Filename "ts.hess"
+ DE_Init_Displ 0.005
+ Scale_Displ_SD 0.05
+ Direction backward
+ MaxIter 150
+ TolRMSG 0.00015
+ TolMaxG 0.0006
+end
+* xyzfile 0 1 ts.xyz

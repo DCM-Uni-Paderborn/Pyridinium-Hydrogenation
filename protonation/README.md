@@ -11,6 +11,8 @@ Each curve in [Figure S2](../figures/protonation.svg) is a sequence of 14 constr
 
 The four N-protonation profiles of 4b comprise [geometry a](chcl3/4b-a-n-lp/) and [geometry b](chcl3/4b-b-n-lp/) in chloroform and [geometry a](glycol/4b-a-n-lp/) and [geometry b](glycol/4b-b-n-lp/) in ethylene glycol. The energy decreases along all four approaches. In each solvent the C3 curves of INTa3 turn downward, whereas the C3 and C4 curves of INTc2 and 4b rise at short distances. The calculated differences are electronic energies without zero-point or thermal corrections.
 
+[Tables S1 and S2](stationary/) follow selected scans with unconstrained geometry optimizations and frequency calculations. The reaction paths from the INTa3 saddle points test which minima lie on either side. The four N-protonation optimizations start directly from the last scan points of 4b.
+
 ## Structures and numbering
 
 [The scan index](scans.csv) identifies every calculation by solvent, substrate, starting structure, target atom and approach. The two starting structures are labeled a and b. The independent final suffix a or b identifies the face of the alkene. The suffix lp denotes approach toward the nitrogen lone pair. Tilt and azimuth specify the initial direction of approach in degrees relative to the local normal or lone-pair direction. The supplied start.xyz files contain the actual 30-atom geometries, including one HCl molecule with an initial H–Cl distance of 1.29 Å.

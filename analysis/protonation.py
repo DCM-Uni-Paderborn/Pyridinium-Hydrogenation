@@ -226,7 +226,7 @@ def figure(data):
         )
 
     def structure(mid, species):
-        # N is below C4, with C2 and C3 to the right, as drawn in Scheme 4.
+        # N is below C4, with C2 and C3 to the right, as drawn in Scheme 5.
         cx, cy = mid + 5, 43
         r = 15
         dx = r * math.sqrt(3) / 2

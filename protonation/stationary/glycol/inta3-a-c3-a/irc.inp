@@ -1,0 +1,13 @@
+! RIJCOSX r2SCAN-3c AutoAux TightSCF IRC XYZFile CPCM(1,2-ethanediol)
+%pal nprocs 16 end
+%maxcore 2400
+%scf MaxIter 500 end
+%irc
+ InitHess read
+ Hess_Filename "ts.hess"
+ DE_Init_Displ 0.20
+ Scale_Displ_SD 0.10
+ Direction both
+ MaxIter 60
+end
+* xyzfile 0 1 ts.xyz

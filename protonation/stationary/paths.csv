@@ -1,0 +1,10 @@
+profile,seed_step,displacement_mEh,branch_suffix
+chcl3/inta3-a-c3-a,9,0.200,
+chcl3/inta3-a-c3-b,9,0.200,
+chcl3/inta3-b-c3-a,8,0.005,-005
+chcl3/inta3-b-c3-a,8,0.020,-020
+chcl3/inta3-b-c3-b,8,0.005,-005
+chcl3/inta3-b-c3-b,8,0.020,-020
+glycol/inta3-a-c3-a,8,0.200,
+glycol/inta3-a-c3-b,8,0.200,
+glycol/inta3-b-c3-b,7,0.200,
