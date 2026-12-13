@@ -1,0 +1,9 @@
+numpy==2.4.6
+scipy==1.18.0
+h5py==3.16.0
+pyscf==2.15.1
+scikit-image==0.26.0
+matplotlib==3.11.2
+pillow==13.0.0
+pyvista==0.49.3
+vtk==9.7.2

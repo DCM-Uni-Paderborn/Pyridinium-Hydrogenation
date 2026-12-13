@@ -1,0 +1,154 @@
+[smd001.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd001.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.22826     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.526286538 Eh
+Dispersion correction           -0.019198771
+FINAL SINGLE POINT ENERGY     -1082.545485309546
+****ORCA TERMINATED NORMALLY****
+[smd002.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd002.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.22619     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.526241948 Eh
+Dispersion correction           -0.019222270
+FINAL SINGLE POINT ENERGY     -1082.545464217929
+****ORCA TERMINATED NORMALLY****
+[smd003.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd003.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.17723     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.526244709 Eh
+Dispersion correction           -0.019162785
+FINAL SINGLE POINT ENERGY     -1082.545407494674
+****ORCA TERMINATED NORMALLY****
+[smd004.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd004.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.12373     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.525803812 Eh
+Dispersion correction           -0.019152721
+FINAL SINGLE POINT ENERGY     -1082.544956532855
+****ORCA TERMINATED NORMALLY****
+[smd005.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd005.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.10568     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.525061967 Eh
+Dispersion correction           -0.019153143
+FINAL SINGLE POINT ENERGY     -1082.544215110662
+****ORCA TERMINATED NORMALLY****
+[smd006.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd006.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.10962     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.523927371 Eh
+Dispersion correction           -0.019158786
+FINAL SINGLE POINT ENERGY     -1082.543086156898
+****ORCA TERMINATED NORMALLY****
+[smd007.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd007.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.09163     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.522298651 Eh
+Dispersion correction           -0.019151871
+FINAL SINGLE POINT ENERGY     -1082.541450522056
+****ORCA TERMINATED NORMALLY****
+[smd008.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd008.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 1.04631     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.520071599 Eh
+Dispersion correction           -0.019117351
+FINAL SINGLE POINT ENERGY     -1082.539188950919
+****ORCA TERMINATED NORMALLY****
+[smd009.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd009.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 0.97589     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.517131161 Eh
+Dispersion correction           -0.019046782
+FINAL SINGLE POINT ENERGY     -1082.536177943006
+****ORCA TERMINATED NORMALLY****
+[smd010.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd010.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 0.95496     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.513381255 Eh
+Dispersion correction           -0.018954736
+FINAL SINGLE POINT ENERGY     -1082.532335991039
+****ORCA TERMINATED NORMALLY****
+[smd011.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd011.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 0.93818     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.509195234 Eh
+Dispersion correction           -0.018800350
+FINAL SINGLE POINT ENERGY     -1082.527995584376
+****ORCA TERMINATED NORMALLY****
+[smd012.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd012.xyz
+*           SCF CONVERGED AFTER  12 CYCLES          *
+SMD CDS free energy correction energy :                 0.91553     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.505159292 Eh
+Dispersion correction           -0.018710148
+FINAL SINGLE POINT ENERGY     -1082.523869440270
+****ORCA TERMINATED NORMALLY****
+[smd013.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd013.xyz
+*           SCF CONVERGED AFTER  13 CYCLES          *
+SMD CDS free energy correction energy :                 0.94523     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.501727515 Eh
+Dispersion correction           -0.018630191
+FINAL SINGLE POINT ENERGY     -1082.520357705560
+****ORCA TERMINATED NORMALLY****
+[smd014.out]
+Program Version 6.0.0  -   RELEASE  -
+|  1> ! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+|  7>  SMDsolvent "1,2-ethanediol"
+|  9> * xyzfile 0 1 smd014.xyz
+*           SCF CONVERGED AFTER  10 CYCLES          *
+SMD CDS free energy correction energy :                 0.98641     Kcal/mol
+Total Energy after SMD CDS correction =             -1082.497354949 Eh
+Dispersion correction           -0.018509860
+FINAL SINGLE POINT ENERGY     -1082.515864808616
+****ORCA TERMINATED NORMALLY****

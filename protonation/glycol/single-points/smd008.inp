@@ -1,0 +1,9 @@
+! RIJCOSX PW6B95 D3BJ def2-QZVP AutoAux TightSCF defGrid3 CPCM
+%pal nprocs 16 end
+%maxcore 2400
+%scf MaxIter 500 end
+%cpcm
+ smd true
+ SMDsolvent "1,2-ethanediol"
+end
+* xyzfile 0 1 smd008.xyz
