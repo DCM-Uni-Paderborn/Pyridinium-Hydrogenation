@@ -1,0 +1,9 @@
+solvent,model,face,c3_rise_kcal_mol,c3_start_A,c3_peak_A,c5_rise_kcal_mol,c5_start_A,c5_peak_A
+chcl3,eg0p,a,7.50,2.10,1.50,2.85,2.10,1.50
+chcl3,eg0p,b,7.91,2.40,1.50,2.43,2.10,1.50
+glycol,eg0p,a,5.73,2.40,1.50,1.26,2.10,1.60
+glycol,eg0p,b,6.19,2.40,1.50,1.57,2.10,1.60
+glycol,eg1p,a,4.60,2.40,1.50,0.51,2.00,1.60
+glycol,eg1p,b,5.32,2.40,1.50,1.19,2.00,1.60
+glycol,eg1q,a,5.58,2.40,1.50,0.28,1.90,1.70
+glycol,eg1q,b,4.91,2.30,1.60,0.61,2.00,1.60

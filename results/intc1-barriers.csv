@@ -1,0 +1,6 @@
+solvent,model,face,site,mode_cm_inverse,delta_G_dagger_kcal_mol,reactant_HCl_A,product_CH_A
+chcl3,eg0p,a,c3,-769.74,14.281,1.3084,1.1007
+chcl3,eg0p,a,c5,-214.48,7.262,1.3642,1.0932
+glycol,eg0p,b,c3,-651.94,11.093,1.3131,1.1027
+glycol,eg1p,b,c3,-565.52,12.700,1.3139,1.1035
+glycol,eg1q,b,c3,-531.68,13.161,1.3215,1.1034

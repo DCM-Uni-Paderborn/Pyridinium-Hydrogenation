@@ -1,0 +1,7 @@
+! RIJCOSX r2SCAN-3c AutoAux TightSCF TightOpt Freq XYZFile CPCM(1,2-ethanediol)
+%pal nprocs 2 end
+%maxcore 2400
+%scf MaxIter 500 end
+%geom MaxIter 500 end
+%freq Temp 298.15, 363.15 end
+* xyzfile 0 1 start.xyz

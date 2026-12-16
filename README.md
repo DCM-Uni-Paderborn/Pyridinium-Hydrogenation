@@ -14,6 +14,7 @@ Data for *Coupling Eutectic Solvent Formation and Borane Catalysis: Hydrogenatio
 | Ethylene glycol contacts at C4, Supporting Information, Figure S1 | [Cluster, density and surface calculations](nci/) from the [periodic structure](forces/ethylene-glycol/c4/step-2500/solvated/geometry.xyz) | [Distances, angles and critical points](results/contacts.csv) and [contact plots](figures/ethylene-glycol-contacts.png) |
 | Protonation of INTa3, INTc2 and 4b, Scheme 5 and Supporting Information, Figure S2 | [44 relaxed scans and 616 single points](protonation/) and [analysis](analysis/protonation.py) | [Point energies and selection](results/protonation.csv) and [energy profiles](figures/protonation.svg) |
 | C3 protonation of INTa3 and N-protonation of 4b, Scheme 5 and Supporting Information, Tables S1 and S2 | [Reaction paths, Hessians, free optimizations and frequencies](protonation/stationary/) and [analysis](analysis/stationary_points.py) | [Vibrational frequencies and bond lengths](results/stationary-points.csv) |
+| First protonation of INTc1 at C3 or C5, Scheme 5 and Supporting Information, Tables S3 and S4 | [16 relaxed scans, 224 single points, reaction paths and references](protonation/intc1/) and [analysis](analysis/intc1.py) | [Electronic energy rises](results/intc1-profiles.csv) and [activation Gibbs energies](results/intc1-barriers.csv) |
 | Experimental selectivity and substrate scope | [Yield table](results/table-1.csv), [reaction schemes and figures](figures/) | Entries 1 and 9 of Table 1 give measured 4b yields of 30% and 7% |
 | Site electrophilicity of 1b | [Figure 2 from the manuscript](figures/figure-2-electrophilicity-and-saddles.png) | [Values printed in the figure](results/figure-2-electrophilicity.csv) |
 
@@ -47,6 +48,8 @@ Periodic GPW/PBE-D3(BJ) forces were calculated for the full solvated frame and f
 
 [Tables S1 and S2](protonation/stationary/) compare the structures after unconstrained optimization. C3 protonation of the enamine INTa3 gives the iminium ion INTa4 and chloride in both solvents. N-protonation of 4b leaves its C3=C4 bond intact in all four optimizations. This structural difference may help explain why further reduction can stop at 4b. The same trends in both solvents leave the size of the solvent effect on the product ratio unresolved.
 
+[Tables S3 and S4](protonation/intc1/) address the preceding protonation of INTc1. The energy rises less for C5 than for C3 on both faces in both solvents, including both starting orientations of explicit glycol. In chloroform, the verified C5 and C3 barriers on face a are 7.3 and 14.3 kcal mol⁻¹ at 363.15 K. The comparison in ethylene glycol rests on the electronic profiles. This preference supports the route through INTc2 to 4b.
+
 ## Experimental material
 
 Table 1 is transcribed from the manuscript supplied by Jan Paradies on 9 December 2026 (version 2). It preserves the reported ratios and rounding. An en dash denotes an entry without a reported yield. Superscript b marks 10 mol% catalyst 3d. The yields were determined by ¹H NMR spectroscopy with 1,2-dichloroethane as internal standard. The figures retain the authors’ original presentation of the screens, reaction pathways, substrate scope, NMR/DSC results and site electrophilicities. The NMR/DSC item is the plotted figure. Raw instrument records and the electronic files underlying the electrophilicity panel were unavailable for this deposit. Figure 1 shows NMR and DSC measurements on 1c. The computed hydride-transfer pathways concern 1b. For entries 1 and 9 of Table 1, the measured yields give 2b/4b ratios of 26/30 and 78/7, a 12.86-fold increase. The table displays the ratios rounded to 0.9 and 11.1.
@@ -62,6 +65,7 @@ python3 analysis/dipoles.py
 python3 analysis/contacts.py
 python3 analysis/protonation.py
 python3 analysis/stationary_points.py
+python3 analysis/intc1.py
 ```
 
 The first script checks the six Figure 2 barriers against the separated-ion energy entries and the archived ORCA saddle differences at 298.15 K. It also reproduces the relative Gibbs energies, branching ratios and conditional yields at 363.15 K. The second matches the 24 MD snapshots to their trajectories and the four initial C4 configurations to the deposited packings, then projects the solvated and ion-pair forces. The remaining scripts recover the dipole moments, check both contacts, reconstruct the protonation profiles and verify the modes and connectivity of the stationary points. The scripts write their tables to [results](results/). See [the cluster calculation](nci/) for the software versions and instructions for Figure S1. Supplementary figure and table numbers refer to the computational supplement.
