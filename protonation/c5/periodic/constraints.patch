@@ -1,0 +1,18 @@
+--- a/src/ipi_environment.F
++++ b/src/ipi_environment.F
+@@ -58,0 +59,1 @@
++!> \param use_motion_section Read the constraints for the primary force evaluation.
+@@ -64,1 +65,1 @@
+-                       subsys_section)
++                       subsys_section, use_motion_section)
+@@ -68,0 +70,1 @@
++      LOGICAL, INTENT(IN)                                :: use_motion_section
+@@ -89,1 +91,2 @@
+-      CALL cp_subsys_create(subsys, para_env, root_section)
++      CALL cp_subsys_create(subsys, para_env, root_section, force_env_section, subsys_section, &
++                            use_motion_section=use_motion_section)
+--- a/src/f77_interface.F
++++ b/src/f77_interface.F
+@@ -941,1 +941,1 @@
+-                          subsys_section=subsys_section)
++                          subsys_section=subsys_section, use_motion_section=use_motion_section)

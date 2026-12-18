@@ -1,0 +1,8 @@
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   c1bff3eeb8
+ QS| Method:                                                                 GPW
+  *** SCF run converged in     1 steps ***
+  outer SCF loop converged in   3 iterations or   31 steps
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]          -3038.793669854932432
+ The number of warnings for this run is : 0
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-18 07:21:47.582

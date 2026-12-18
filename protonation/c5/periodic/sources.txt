@@ -1,0 +1,8 @@
+glycol/inta1/transfer 10 1.50 1.546130 065cb0ee40aa0d4bce77c2b2c519c064bd740c262f9323adb7891a19e248d368 protonation/c5/scans/glycol/inta1-a-eg0p/path.xyz
+glycol/inta1/encounter 4 2.10 1.321170 065cb0ee40aa0d4bce77c2b2c519c064bd740c262f9323adb7891a19e248d368 protonation/c5/scans/glycol/inta1-a-eg0p/path.xyz
+glycol/intc1/transfer 10 1.50 1.550320 b7b3afa7c9b6c90b2fb4fb2ee8705fd648e771dafd5519ffc8e21f8d4b6fbb1d protonation/c5/scans/glycol/intc1-a-eg0p/path.xyz
+glycol/intc1/encounter 4 2.10 1.324108 b7b3afa7c9b6c90b2fb4fb2ee8705fd648e771dafd5519ffc8e21f8d4b6fbb1d protonation/c5/scans/glycol/intc1-a-eg0p/path.xyz
+chcl3/inta1/transfer 10 1.50 1.512997 26120ba24c2b826809a7d51421a20ad87e842d0edd0f2ef1fec443017cc0b76e protonation/c5/scans/chcl3/inta1-a-eg0p/path.xyz
+chcl3/inta1/encounter 4 2.10 1.318984 26120ba24c2b826809a7d51421a20ad87e842d0edd0f2ef1fec443017cc0b76e protonation/c5/scans/chcl3/inta1-a-eg0p/path.xyz
+chcl3/intc1/transfer 10 1.50 1.513956 abad6e9eff0f8352da4529fc1c3cd9e17e0468145014ffd4d808285c2b244d35 protonation/c5/scans/chcl3/intc1-a-eg0p/path.xyz
+chcl3/intc1/encounter 4 2.10 1.321659 abad6e9eff0f8352da4529fc1c3cd9e17e0468145014ffd4d808285c2b244d35 protonation/c5/scans/chcl3/intc1-a-eg0p/path.xyz

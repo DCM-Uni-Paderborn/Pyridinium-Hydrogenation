@@ -1,0 +1,8 @@
+{
+  "atoms": 648,
+  "step": 2500,
+  "max_fixed_shift_A": 0,
+  "final_temperature_K": 368.65474956,
+  "mean_last_500_K": 367.07117996083997,
+  "sha256": "a8e29015736822825db03fe416cf12e658b318010ed3ae9e6d06f1bdd9c0fa20"
+}

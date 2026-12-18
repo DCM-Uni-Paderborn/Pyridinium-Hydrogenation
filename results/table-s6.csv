@@ -1,0 +1,9 @@
+adduct,C5_H_A,solvent,box1_kcal_mol_A,box2_kcal_mol_A,mean_kcal_mol_A
+inta1,2.10,chcl3,+0.8,+0.4,+0.6
+inta1,2.10,glycol,+1.7,+2.8,+2.3
+inta1,1.50,chcl3,+5.0,+5.1,+5.1
+inta1,1.50,glycol,+11.0,+13.2,+12.1
+intc1,2.10,chcl3,-0.3,+2.9,+1.3
+intc1,2.10,glycol,+0.1,+5.1,+2.6
+intc1,1.50,chcl3,+10.3,+1.9,+6.1
+intc1,1.50,glycol,+14.5,+11.1,+12.8
